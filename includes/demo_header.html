@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>SHEIN Style | Mirrored Mega Menu - Hidden by Default</title>
+    <!-- Bootstrap 5 CSS + Icons + Fonts -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f5f5f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* MAIN FIXED-SIZE CONTAINER */
+        .shein-app {
+            width: 1200px;
+            height: 650px;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* ========== HEADER SECTION (SHEIN STYLE: logo, search, icons) ========== */
+        .shein-header {
+            background: white;
+            border-bottom: 1px solid #eaeef2;
+            padding: 0.75rem 1.5rem;
+            flex-shrink: 0;
+        }
+        .header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem;
+        }
+        .logo-area h2 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin: 0;
+            background: linear-gradient(135deg, #111, #333);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+        .logo-area small {
+            font-size: 0.7rem;
+            font-weight: 400;
+            color: #f77f00;
+            display: block;
+            line-height: 1;
+        }
+        .search-wrapper {
+            flex: 1;
+            max-width: 480px;
+        }
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background: #f2f4f8;
+            border-radius: 40px;
+            padding: 0.4rem 0.8rem;
+            border: 1px solid #e9ecef;
+            transition: all 0.2s;
+        }
+        .search-bar:focus-within {
+            background: white;
+            border-color: #f77f00;
+            box-shadow: 0 0 0 3px rgba(247,127,0,0.1);
+        }
+        .search-bar input {
+            border: none;
+            background: transparent;
+            flex: 1;
+            padding: 0.5rem 0.8rem;
+            font-size: 0.9rem;
+            outline: none;
+        }
+        .search-bar button {
+            background: none;
+            border: none;
+            color: #f77f00;
+            font-size: 1.2rem;
+            padding: 0 0.5rem;
+        }
+        .header-icons {
+            display: flex;
+            gap: 1.2rem;
+            align-items: center;
+        }
+        .header-icons .icon-btn {
+            background: none;
+            border: none;
+            font-size: 1.3rem;
+            color: #2c3e44;
+            position: relative;
+            transition: color 0.2s;
+            cursor: pointer;
+        }
+        .header-icons .icon-btn:hover {
+            color: #f77f00;
+        }
+        .badge-icon {
+            position: absolute;
+            top: -6px;
+            right: -10px;
+            background: #f77f00;
+            color: white;
+            font-size: 0.65rem;
+            border-radius: 20px;
+            padding: 0px 5px;
+            font-weight: 600;
+        }
+
+        /* TOP NAVBAR (Categories) - second row under header */
+        .top-navbar {
+            background: white;
+            border-bottom: 1px solid #eee;
+            padding: 0 0.8rem;
+            flex-shrink: 0;
+            overflow-x: auto;
+            white-space: nowrap;
+            scrollbar-width: thin;
+            position: relative;
+            z-index: 100;
+            cursor: pointer;
+        }
+        .top-navbar .navbar-nav {
+            flex-direction: row;
+            flex-wrap: nowrap;
+        }
+        .navbar-nav .nav-link {
+            font-weight: 500;
+            color: #2c3e44;
+            padding: 0.8rem 1rem;
+            transition: all 0.2s ease;
+            border-bottom: 2px solid transparent;
+            font-size: 0.85rem;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+        .navbar-nav .nav-link i {
+            margin-right: 4px;
+            font-size: 0.9rem;
+        }
+        .navbar-nav .nav-link:hover {
+            color: #f77f00;
+            background-color: #fff6ed;
+        }
+        .navbar-nav .nav-link.active-cat {
+            color: #f77f00;
+            border-bottom-color: #f77f00;
+            background: linear-gradient(to bottom, #fff, #fffaf5);
+        }
+
+        /* MAIN LOWER: sidebar + mega panel - HIDDEN BY DEFAULT */
+        .main-lower {
+            display: none;
+            flex: 1;
+            overflow: hidden;
+            background: white;
+            position: relative;
+            animation: slideDown 0.2s ease;
+        }
+        .main-lower.visible {
+            display: flex;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* LEFT SIDEBAR (Vertical categories) */
+        .left-sidebar {
+            width: 280px;
+            background: white;
+            border-right: 1px solid #eee;
+            overflow-y: auto;
+            flex-shrink: 0;
+            padding: 0.8rem 0;
+            position: relative;
+            z-index: 10;
+        }
+        .sidebar-nav {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .sidebar-nav li {
+            margin-bottom: 2px;
+        }
+        .sidebar-cat-link {
+            display: flex;
+            align-items: center;
+            padding: 0.6rem 1.2rem;
+            font-weight: 500;
+            color: #1f2d3d;
+            text-decoration: none;
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+        .sidebar-cat-link i {
+            margin-right: 12px;
+            font-size: 1.1rem;
+            width: 24px;
+            color: #6c757d;
+        }
+        .sidebar-cat-link:hover {
+            background-color: #fef7f0;
+            color: #f77f00;
+        }
+        .sidebar-cat-link.active-cat {
+            background-color: #fff2e6;
+            border-left-color: #f77f00;
+            color: #f77f00;
+            font-weight: 600;
+        }
+        .sidebar-cat-link.active-cat i {
+            color: #f77f00;
+        }
+
+        /* RIGHT MEGA PANEL */
+        .mega-panel {
+            flex: 1;
+            background: white;
+            overflow-y: auto;
+            padding: 1.2rem 1.5rem;
+            position: relative;
+            z-index: 5;
+        }
+
+        /* Two-column layout */
+        .mega-two-columns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.8rem;
+        }
+        .picks-column {
+            flex: 1.2;
+            min-width: 200px;
+        }
+        .maylike-column {
+            flex: 2.5;
+            min-width: 300px;
+        }
+        .section-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #1e2a3e;
+            margin-bottom: 1rem;
+            border-left: 3px solid #f77f00;
+            padding-left: 0.7rem;
+        }
+        .vertical-picks-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .pick-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            transition: transform 0.2s;
+            cursor: default;
+        }
+        .pick-item:hover {
+            transform: translateX(5px);
+        }
+        .circular-img {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+            border: 1px solid #f0f0f0;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .circular-img:hover {
+            transform: scale(1.06);
+            box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+            cursor: pointer;
+        }
+        .pick-label {
+            font-weight: 500;
+            font-size: 0.8rem;
+            color: #2c3e44;
+        }
+        .multi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+            gap: 1rem;
+        }
+        .maylike-card {
+            text-align: center;
+            transition: all 0.2s;
+        }
+        .maylike-card .circular-img {
+            width: 72px;
+            height: 72px;
+            margin-bottom: 0.5rem;
+        }
+        .maylike-card span {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: #2d3e50;
+        }
+        .maylike-card:hover .circular-img {
+            transform: scale(1.05);
+        }
+
+        /* Scrollbar */
+        .left-sidebar::-webkit-scrollbar, .mega-panel::-webkit-scrollbar {
+            width: 4px;
+        }
+        .left-sidebar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .left-sidebar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .top-navbar::-webkit-scrollbar {
+            height: 3px;
+        }
+
+        /* Promo banner like SHEIN */
+        .promo-banner {
+            background: linear-gradient(135deg, #ff6b6b, #f77f00);
+            color: white;
+            padding: 0.5rem 1rem;
+            text-align: center;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            flex-shrink: 0;
+        }
+        .promo-banner a {
+            color: white;
+            text-decoration: underline;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+<div class="shein-app">
+    <!-- SHEIN STYLE HEADER (logo, search, icons) -->
+    <div class="shein-header">
+        <div class="header-row">
+            <div class="logo-area">
+                <h2>SHEIN <i class="bi bi-lightning-charge-fill" style="font-size: 1.2rem; color:#f77f00;"></i></h2>
+                <small>Fashion Forward</small>
+            </div>
+            <div class="search-wrapper">
+                <div class="search-bar">
+                    <input type="text" placeholder="Search for products, categories..." id="globalSearch">
+                    <button><i class="bi bi-search"></i></button>
+                </div>
+            </div>
+            <div class="header-icons">
+                <button class="icon-btn"><i class="bi bi-heart"></i></button>
+                <button class="icon-btn"><i class="bi bi-bag"></i><span class="badge-icon">3</span></button>
+                <button class="icon-btn"><i class="bi bi-person"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Promo Banner like SHEIN Mothers Day -->
+    <div class="promo-banner">
+        <i class="bi bi-gift-fill me-1"></i> #SHEINMothersDay | 400K+ TOP SELLERS | <a href="#">SHOP NOW</a> | Rs870 Rs390 Rs340
+    </div>
+
+    <!-- TOP HORIZONTAL NAVBAR (Categories second row) -->
+    <nav class="top-navbar navbar navbar-expand" id="topNavbar">
+        <div class="container-fluid px-0">
+            <ul class="navbar-nav" id="topNavList">
+                <!-- dynamic categories injected -->
+            </ul>
+        </div>
+    </nav>
+
+    <!-- MAIN LOWER - Hidden by default, shows on hover over top-navbar -->
+    <div class="main-lower" id="mainLower">
+        <!-- Left Sidebar -->
+        <aside class="left-sidebar" id="leftSidebar">
+            <ul class="sidebar-nav" id="sidebarList"></ul>
+        </aside>
+
+        <!-- Mega Panel -->
+        <div class="mega-panel" id="megaPanel"></div>
+    </div>
+</div>
+
+<script>
+    // =============== DATA STRUCTURE (SHEIN-inspired categories with rich data) ===============
+    const menuData = {
+        categories: [
+            {
+                id: "women",
+                name: "Women",
+                icon: "bi-female-sign",
+                picksForYou: [
+                    { label: "Trendy Dresses", img: "https://picsum.photos/id/20/100/100" },
+                    { label: "Cozy Sweaters", img: "https://picsum.photos/id/26/100/100" },
+                    { label: "Denim Jacket", img: "https://picsum.photos/id/82/100/100" },
+                    { label: "Bodysuit", img: "https://picsum.photos/id/83/100/100" }
+                ],
+                mayAlsoLike: [
+                    { label: "High Heels", img: "https://picsum.photos/id/84/100/100" },
+                    { label: "Handbag", img: "https://picsum.photos/id/85/100/100" },
+                    { label: "Sunglasses", img: "https://picsum.photos/id/86/100/100" },
+                    { label: "Scarf", img: "https://picsum.photos/id/87/100/100" },
+                    { label: "Belt", img: "https://picsum.photos/id/88/100/100" },
+                    { label: "Watch", img: "https://picsum.photos/id/89/100/100" },
+                    { label: "Earrings", img: "https://picsum.photos/id/90/100/100" },
+                    { label: "Clutch", img: "https://picsum.photos/id/91/100/100" },
+                    { label: "Blazer", img: "https://picsum.photos/id/92/100/100" },
+                    { label: "Skirt", img: "https://picsum.photos/id/93/100/100" }
+                ]
+            },
+            {
+                id: "men",
+                name: "Men",
+                icon: "bi-gender-male",
+                picksForYou: [
+                    { label: "Graphic Tee", img: "https://picsum.photos/id/0/100/100" },
+                    { label: "Slim Jeans", img: "https://picsum.photos/id/1/100/100" },
+                    { label: "Hoodie", img: "https://picsum.photos/id/2/100/100" },
+                    { label: "Sneakers", img: "https://picsum.photos/id/3/100/100" }
+                ],
+                mayAlsoLike: [
+                    { label: "Watches", img: "https://picsum.photos/id/4/100/100" },
+                    { label: "Backpack", img: "https://picsum.photos/id/5/100/100" },
+                    { label: "Shirt", img: "https://picsum.photos/id/6/100/100" },
+                    { label: "Shorts", img: "https://picsum.photos/id/7/100/100" },
+                    { label: "Cap", img: "https://picsum.photos/id/8/100/100" },
+                    { label: "Socks", img: "https://picsum.photos/id/9/100/100" },
+                    { label: "Belt", img: "https://picsum.photos/id/10/100/100" },
+                    { label: "Cargo Pants", img: "https://picsum.photos/id/11/100/100" },
+                    { label: "Polo", img: "https://picsum.photos/id/12/100/100" },
+                    { label: "Sweatshirt", img: "https://picsum.photos/id/13/100/100" }
+                ]
+            },
+            {
+                id: "kids",
+                name: "Kids",
+                icon: "bi-people",
+                picksForYou: [
+                    { label: "Cartoon Tee", img: "https://picsum.photos/id/14/100/100" },
+                    { label: "Kids Sneakers", img: "https://picsum.photos/id/15/100/100" },
+                    { label: "School Bag", img: "https://picsum.photos/id/16/100/100" },
+                    { label: "Pajama Set", img: "https://picsum.photos/id/17/100/100" }
+                ],
+                mayAlsoLike: [
+                    { label: "Toys", img: "https://picsum.photos/id/18/100/100" },
+                    { label: "Story Books", img: "https://picsum.photos/id/19/100/100" },
+                    { label: "Hair Bands", img: "https://picsum.photos/id/20/100/100" },
+                    { label: "Water Bottle", img: "https://picsum.photos/id/21/100/100" },
+                    { label: "Socks", img: "https://picsum.photos/id/22/100/100" },
+                    { label: "Hat", img: "https://picsum.photos/id/23/100/100" },
+                    { label: "Raincoat", img: "https://picsum.photos/id/24/100/100" },
+                    { label: "Sweater", img: "https://picsum.photos/id/25/100/100" },
+                    { label: "Dungaree", img: "https://picsum.photos/id/26/100/100" },
+                    { label: "Backpack", img: "https://picsum.photos/id/27/100/100" }
+                ]
+            },
+            {
+                id: "beauty",
+                name: "Beauty",
+                icon: "bi-flower1",
+                picksForYou: [
+                    { label: "Lipstick", img: "https://picsum.photos/id/28/100/100" },
+                    { label: "Foundation", img: "https://picsum.photos/id/29/100/100" },
+                    { label: "Mascara", img: "https://picsum.photos/id/30/100/100" },
+                    { label: "Skincare Set", img: "https://picsum.photos/id/31/100/100" }
+                ],
+                mayAlsoLike: [
+                    { label: "Makeup Brushes", img: "https://picsum.photos/id/32/100/100" },
+                    { label: "Perfume", img: "https://picsum.photos/id/33/100/100" },
+                    { label: "Face Mask", img: "https://picsum.photos/id/34/100/100" },
+                    { label: "Nail Polish", img: "https://picsum.photos/id/35/100/100" },
+                    { label: "Eyeliner", img: "https://picsum.photos/id/36/100/100" },
+                    { label: "Highlighter", img: "https://picsum.photos/id/37/100/100" },
+                    { label: "Concealer", img: "https://picsum.photos/id/38/100/100" },
+                    { label: "Blush", img: "https://picsum.photos/id/39/100/100" },
+                    { label: "Lip Gloss", img: "https://picsum.photos/id/40/100/100" },
+                    { label: "Makeup Remover", img: "https://picsum.photos/id/41/100/100" }
+                ]
+            },
+            {
+                id: "home",
+                name: "Home & Living",
+                icon: "bi-house-door",
+                picksForYou: [
+                    { label: "Cushion Cover", img: "https://picsum.photos/id/42/100/100" },
+                    { label: "Table Lamp", img: "https://picsum.photos/id/43/100/100" },
+                    { label: "Wall Decor", img: "https://picsum.photos/id/44/100/100" },
+                    { label: "Storage Box", img: "https://picsum.photos/id/45/100/100" }
+                ],
+                mayAlsoLike: [
+                    { label: "Blanket", img: "https://picsum.photos/id/46/100/100" },
+                    { label: "Rug", img: "https://picsum.photos/id/47/100/100" },
+                    { label: "Clocks", img: "https://picsum.photos/id/48/100/100" },
+                    { label: "Vases", img: "https://picsum.photos/id/49/100/100" },
+                    { label: "Frames", img: "https://picsum.photos/id/50/100/100" },
+                    { label: "Kitchen Tools", img: "https://picsum.photos/id/51/100/100" },
+                    { label: "Plant Pots", img: "https://picsum.photos/id/52/100/100" },
+                    { label: "Candles", img: "https://picsum.photos/id/53/100/100" },
+                    { label: "Bed Sheets", img: "https://picsum.photos/id/54/100/100" },
+                    { label: "Trays", img: "https://picsum.photos/id/55/100/100" }
+                ]
+            },
+            {
+                id: "accessories",
+                name: "Accessories",
+                icon: "bi-gem",
+                picksForYou: [
+                    { label: "Necklace", img: "https://picsum.photos/id/56/100/100" },
+                    { label: "Watch", img: "https://picsum.photos/id/57/100/100" },
+                    { label: "Sunglasses", img: "https://picsum.photos/id/58/100/100" },
+                    { label: "Hair Clips", img: "https://picsum.photos/id/59/100/100" }
+                ],
+                mayAlsoLike: [
+                    { label: "Ring Set", img: "https://picsum.photos/id/60/100/100" },
+                    { label: "Bracelet", img: "https://picsum.photos/id/61/100/100" },
+                    { label: "Scarf", img: "https://picsum.photos/id/62/100/100" },
+                    { label: "Wallet", img: "https://picsum.photos/id/63/100/100" },
+                    { label: "Keychain", img: "https://picsum.photos/id/64/100/100" },
+                    { label: "Hats", img: "https://picsum.photos/id/65/100/100" },
+                    { label: "Belt", img: "https://picsum.photos/id/66/100/100" },
+                    { label: "Phone Case", img: "https://picsum.photos/id/67/100/100" },
+                    { label: "Anklet", img: "https://picsum.photos/id/68/100/100" },
+                    { label: "Brooch", img: "https://picsum.photos/id/69/100/100" }
+                ]
+            }
+        ]
+    };
+
+    // DOM elements
+    const topNavbar = document.getElementById('topNavbar');
+    const mainLower = document.getElementById('mainLower');
+    const topNavList = document.getElementById('topNavList');
+    const sidebarList = document.getElementById('sidebarList');
+    const megaPanel = document.getElementById('megaPanel');
+
+    let activeCategoryId = null;
+    let hideTimeout = null;
+    let isHoveringMainLower = false;
+
+    function escapeHtml(str) {
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    function renderMegaMenu(category) {
+        if (!category) return '';
+        const picks = category.picksForYou || [];
+        const maylike = category.mayAlsoLike || [];
+
+        const picksHtml = picks.map(item => `
+            <div class="pick-item">
+                <img class="circular-img" src="${item.img}" alt="${item.label}" loading="lazy">
+                <span class="pick-label">${escapeHtml(item.label)}</span>
+            </div>
+        `).join('');
+
+        const maylikeHtml = maylike.map(item => `
+            <div class="maylike-card">
+                <img class="circular-img" src="${item.img}" alt="${item.label}" loading="lazy">
+                <span>${escapeHtml(item.label)}</span>
+            </div>
+        `).join('');
+
+        return `
+            <div class="mega-two-columns">
+                <div class="picks-column">
+                    <div class="section-title"><i class="bi bi-star-fill me-1" style="color:#f77f00;"></i> Picks For You</div>
+                    <div class="vertical-picks-grid">${picksHtml || '<p class="text-muted">No picks</p>'}</div>
+                </div>
+                <div class="maylike-column">
+                    <div class="section-title"><i class="bi bi-heart-fill me-1" style="color:#f77f00;"></i> You May Also Like</div>
+                    <div class="multi-grid">${maylikeHtml || '<p class="text-muted">No items</p>'}</div>
+                </div>
+            </div>
+        `;
+    }
+
+    function syncActiveState(categoryId) {
+        document.querySelectorAll('#topNavList .nav-link').forEach(link => link.classList.remove('active-cat'));
+        document.querySelectorAll('#sidebarList .sidebar-cat-link').forEach(link => link.classList.remove('active-cat'));
+        if (categoryId) {
+            const topActive = document.querySelector(`#topNavList .nav-link[data-cat-id="${categoryId}"]`);
+            if (topActive) topActive.classList.add('active-cat');
+            const sideActive = document.querySelector(`#sidebarList .sidebar-cat-link[data-cat-id="${categoryId}"]`);
+            if (sideActive) sideActive.classList.add('active-cat');
+        }
+    }
+
+    function showMegaPanel(categoryId) {
+        const category = menuData.categories.find(c => c.id === categoryId);
+        if (!category) return;
+        activeCategoryId = categoryId;
+        megaPanel.innerHTML = renderMegaMenu(category);
+        syncActiveState(categoryId);
+    }
+
+    function showMainLower() {
+        if (hideTimeout) clearTimeout(hideTimeout);
+        mainLower.classList.add('visible');
+        // If no category is selected, show default first category
+        if (!activeCategoryId && menuData.categories.length > 0) {
+            showMegaPanel(menuData.categories[0].id);
+        }
+    }
+
+    function hideMainLower() {
+        if (!isHoveringMainLower) {
+            mainLower.classList.remove('visible');
+            activeCategoryId = null;
+            syncActiveState(null);
+            megaPanel.innerHTML = '';
+        }
+    }
+
+    function scheduleHide() {
+        if (hideTimeout) clearTimeout(hideTimeout);
+        hideTimeout = setTimeout(() => {
+            hideMainLower();
+        }, 150);
+    }
+
+    // Show main-lower when mouse enters top-navbar
+    topNavbar.addEventListener('mouseenter', () => {
+        if (hideTimeout) clearTimeout(hideTimeout);
+        showMainLower();
+    });
+
+    // Hide main-lower when mouse leaves top-navbar AND not hovering main-lower
+    topNavbar.addEventListener('mouseleave', () => {
+        scheduleHide();
+    });
+
+    // Keep main-lower visible when hovering over it
+    mainLower.addEventListener('mouseenter', () => {
+        isHoveringMainLower = true;
+        if (hideTimeout) clearTimeout(hideTimeout);
+    });
+
+    mainLower.addEventListener('mouseleave', () => {
+        isHoveringMainLower = false;
+        scheduleHide();
+    });
+
+    // Category hover handlers
+    function onCategoryHover(categoryId) {
+        showMegaPanel(categoryId);
+    }
+
+    function buildNavs() {
+        topNavList.innerHTML = '';
+        menuData.categories.forEach(cat => {
+            const li = document.createElement('li');
+            li.className = 'nav-item';
+            const a = document.createElement('a');
+            a.className = 'nav-link';
+            a.href = '#';
+            a.setAttribute('data-cat-id', cat.id);
+            a.innerHTML = `<i class="bi ${cat.icon}"></i> ${cat.name}`;
+            a.addEventListener('mouseenter', (e) => { 
+                e.preventDefault(); 
+                onCategoryHover(cat.id);
+            });
+            li.appendChild(a);
+            topNavList.appendChild(li);
+        });
+
+        sidebarList.innerHTML = '';
+        menuData.categories.forEach(cat => {
+            const li = document.createElement('li');
+            const a = document.createElement('a');
+            a.className = 'sidebar-cat-link';
+            a.href = '#';
+            a.setAttribute('data-cat-id', cat.id);
+            a.innerHTML = `<i class="bi ${cat.icon}"></i> ${cat.name}`;
+            a.addEventListener('mouseenter', (e) => { 
+                e.preventDefault(); 
+                onCategoryHover(cat.id);
+            });
+            li.appendChild(a);
+            sidebarList.appendChild(li);
+        });
+    }
+
+    buildNavs();
+</script>
+</body>
+</html>
